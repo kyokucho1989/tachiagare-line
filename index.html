@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>立ち上がれ、ライン</title>
+<meta name="description" content="新製品の生産ラインを90日で立ち上げる、選択式の会話コメディ。設備は遅れ、仕様は変わり、誰も「聞いてない」と言う。結末は10種類。">
+<meta property="og:title" content="立ち上がれ、ライン">
+<meta property="og:description" content="新製品の生産ラインを90日で立ち上げる、選択式の会話コメディ。設備は遅れ、仕様は変わり、誰も「聞いてない」と言う。結末は10種類。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyokucho1989.github.io/tachiagare-line/">
+<meta property="og:image" content="https://kyokucho1989.github.io/tachiagare-line/ogp.png">
+<meta name="twitter:image" content="https://kyokucho1989.github.io/tachiagare-line/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ゲーム「立ち上がれ、ライン」。設備の3号機と、工場の登場人物6人が並んでいる">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=M+PLUS+1p:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16323a;--paper:#fff;--org:#f2602b;--sky:#bfe3ea;--teal:#14777b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:500 16px/1.6 "M PLUS 1p","Hiragino Sans",sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:800 16px/1.4 "M PLUS 1p","Hiragino Sans",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:10px;min-height:48px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd447;outline-offset:2px}
+h1,h2,#day b{font-family:"RocknRoll One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.15;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hud{display:flex;gap:12px;align-items:center;padding:8px 12px;color:#fff;max-width:900px;width:100%;margin:0 auto}
+#day{background:#fff;color:var(--ink);border-radius:6px;padding:4px 10px;text-align:center;font-size:13px;line-height:1.2;font-weight:800;flex:none}
+#day b{display:block;font-size:26px;color:var(--org)}
+#mt{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;font-weight:800}
+#mt div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#mt i{flex:1;height:9px;background:#3b5961;border-radius:5px;overflow:hidden}
+#mt u{display:block;height:100%;border-radius:5px;background:#7fd6cf;transition:width .5s}
+#mt .lo u{background:var(--org)}
+#snd{background:#2d4c55;color:#fff;font-size:13px;min-height:44px;padding:6px 10px;flex:none}
+#stage{position:relative;flex:1;overflow:hidden;background:var(--sky);cursor:pointer}
+#bg,#bg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#who{position:absolute;left:50%;bottom:0;height:min(88%,470px);aspect-ratio:300/320;transform:translateX(-50%)}
+#who svg{width:100%;height:100%;display:block;overflow:visible}
+#who.in{animation:in .25s ease-out}#who.x{animation:sh .35s}
+@keyframes in{from{transform:translateX(-42%);opacity:0}}
+@keyframes sh{20%{transform:translateX(-54%)}45%{transform:translateX(-46%)}70%{transform:translateX(-52%)}}
+#fx{position:absolute;top:12px;left:0;right:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;pointer-events:none}
+#fx span{background:var(--teal);color:#fff;font-weight:800;padding:4px 12px;border-radius:20px}
+#fx .m{background:var(--org)}
+#ch{position:absolute;left:0;right:0;bottom:0;padding:12px;display:grid;gap:8px;max-width:760px;margin:auto}
+#ch button{text-align:left;box-shadow:0 3px 0 rgba(22,50,58,.35)}
+#ch button:hover{background:#ffe9a8}
+#dlg{background:#fff;min-height:138px;padding:12px max(16px,calc(50% - 370px)) max(14px,env(safe-area-inset-bottom));position:relative;cursor:pointer}
+#nm{display:inline-block;color:#fff;font-weight:800;font-size:14px;padding:2px 12px;border-radius:5px;margin-bottom:6px}
+#tx{margin:0;font-size:17px;min-height:3.2em}
+#nx{position:absolute;right:16px;bottom:12px;width:0;height:0;border:8px solid transparent;border-top-color:var(--org);border-bottom:0}
+#cover{position:absolute;inset:0;z-index:2;overflow:auto;background:var(--sky);display:flex;flex-direction:column}
+#cover[hidden]{display:none}
+#cover .art{flex:1;min-height:230px;position:relative;overflow:hidden}
+#cover .art svg{position:absolute;inset:0;width:100%;height:100%}
+#cover .box{background:#fff;padding:20px max(20px,calc(50% - 300px)) max(24px,env(safe-area-inset-bottom))}
+h1{font-size:clamp(32px,9vw,50px);color:var(--org);word-break:keep-all}
+h2{font-size:clamp(24px,6.6vw,34px);color:var(--org);margin:2px 0 8px}
+.box p{margin:8px 0 14px;white-space:pre-line}
+.acts{display:grid;gap:8px}.acts button{background:var(--ink);color:#fff}.acts button:first-child{background:var(--org);font-size:18px}
+.rep{list-style:none;margin:0 0 14px;padding:0;border-top:2px solid var(--ink)}
+.rep li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #cfdcdf}
+.rep b{text-align:right;font-weight:800}
+.gal{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.gal li{background:#e3eff1;border-radius:5px;padding:2px 10px}.gal .y{background:#ffd447;font-weight:800}
+</style>
+<div id="hud"><div id="day">量産まで<b id="dn">90日</b></div><div id="mt"></div><button id="snd" aria-pressed="true">音あり</button></div>
+<main id="stage"><div id="bg"></div><div id="who"></div><div id="fx" role="status"></div><div id="ch"></div></main>
+<div id="dlg"><span id="nm"></span><p id="tx" aria-live="polite"></p><span id="nx"></span></div>
+<div id="cover"><div class="art" id="art"></div><div class="box"><div id="cb"><h1>立ち上がれ、<wbr>ライン</h1><p>あなたは生産技術の担当者。新製品のラインを90日で立ち上げる。
+設備は遅れ、仕様は変わり、誰も「聞いてない」と言う。</p></div><div class="acts" id="ca"></div><ul class="gal" id="gal"></ul></div></div>
+<script>
+//DATA
+// 話者 k黒田課長 v笹倉(設備メーカー) o大槻班長 h氷室(品質) u宇野(設計) n小日向(新人) m3号機 c虫 e専務 _語り  表情 n普通 s笑顔 a怒り w困り x驚き
+// 効果 s日程 b予算 q品質 t現場
+const MAIN=[
+{id:'kick',d:90,bg:'room',L:[['k','s','新製品「ポンプボディZ」の専用ラインを立ち上げる。担当は君だ。'],['k','n','量産開始は90日後。去年の似たラインは180日かかったが、君は2倍できる。'],['k','s','何か質問は？　ないな？']],
+C:[{t:'「できます！」',fx:{s:-6,t:-4,b:6},f:'yes',R:[['k','s','いい返事だ。もう役員には「できる」と言ってある。'],['_','n','順番が逆だった。']]},
+{t:'「120日ください」',fx:{s:8,b:-6},R:[['k','n','では間を取ろう。90日と120日の間で……95日。'],['k','s','ただし客先には90日と伝えてある。5日は心の余裕に使いなさい。']]},
+{t:'「条件が3つあります」',fx:{s:4,t:6,b:4},R:[['k','w','人、金、決める権限か。……1つ目までは聞こえた。'],['n','s','新人の小日向です！　「人」です！　今日からです！']]}]},
+{id:'spec',d:82,bg:'office',L:[['v','s','設備メーカーの笹倉です。本日は御社の夢をかたちにしに参りました。'],['v','n','で、仕様書はどちらに？'],['_','n','まだない。']],
+C:[{t:'週末をつぶして仕様書を40ページ書く',fx:{s:-7,q:10,b:3},f:'spec',R:[['v','x','40ページ！　ええと……持ち帰って読みます。'],['v','w','（電車で読み終わらなかった顔）']]},
+{t:'「前回と同じで」',fx:{s:9,b:4,q:-7},f:'same',R:[['v','s','承知しました！　前回と同じですね！'],['_','n','「前回」がどのラインを指すのか、二人とも確認しなかった。']]},
+{t:'「一番安いのをください」',fx:{b:14,q:-10},f:'cheap',R:[['v','s','では、扉と、取扱説明書と、色をオプションにしましょう。'],['n','x','色もですか！？']]}]},
+{id:'floor',d:74,bg:'floor',L:[['o','a','ちょっと。あの床の白いテープ、何？'],['_','n','新ラインの設置場所の印だ。'],['o','a','聞いてないよ。あそこ、うちの台車置き場。'],['n','w','先週メールで全員に送りました……。'],['o','n','現場がメール見ると思う？']],
+C:[{t:'段ボールで実物大の設備を作って見せる',fx:{s:-6,b:-3,t:17},f:'card',R:[['o','s','なにこれ、わかりやすい。……操作盤、高いよ。私の背だと届かない。'],['n','s','カッターで切って下げました！　改造費ゼロです！']]},
+{t:'図面を持って、昼休みに話を聞く',fx:{s:-3,t:11},f:'union',R:[['o','n','図面はわからん。でも、材料の箱はこっちから来るよ。'],['_','n','レイアウトは完全に左右逆だった。早く聞いてよかった。']]},
+{t:'「もう決まったことなので」',fx:{s:7,t:-17},f:'push',R:[['o','n','ふーん。'],['_','n','この「ふーん」は、あとで効いてくる。']]}]},
+{id:'eco',d:62,bg:'office',L:[['u','s','お疲れさまです、設計の宇野です。図面、ほんの少し変えました。'],['u','n','軽微な変更です。穴を3mm動かして、材質を変えて、全長を伸ばしました。'],['n','x','ほぼ別の部品では……？']],
+C:[{t:'笑顔で受け入れる',fx:{s:-14,b:-8,t:-2,q:3},f:'eco',R:[['u','s','助かります！　じゃあ次の変更も安心ですね！'],['n','w','「次」って言いました？']]},
+{t:'「治具はもう鉄になりました」と断る',fx:{s:6,q:-9},R:[['u','w','えっ、もう？　データ上はまだ何でも変えられるのに……。'],['_','n','鉄は「元に戻す」が効かない。']]},
+{t:'変更の影響を一覧にして、費用欄に宇野さんの名前を書く',fx:{s:-5,q:5,b:5},f:'list',R:[['u','x','……穴、元の位置でも大丈夫な気がしてきました。'],['u','w','全長も、気のせいでした。']]}]},
+{id:'fat',d:49,bg:'vendor',L:[['v','s','ようこそ弊社工場へ！　進捗は順調、90%です。'],['n','n','先月も90%と聞きました。'],['v','n','先々月から90%を安定して維持しております。'],['m','n','（3号機と書かれた設備が、静かに油をたらしている）']],
+C:[{t:'200個つづけて動くまで帰らない',fx:{s:-10,q:14,t:3},f:'trial',R:[['v','w','終電が……。'],['m','x','173個目でハンドがワークを放り投げた。'],['_','n','ここで見つかってよかった。1個目から数え直し、朝になった。']]},
+{t:'残件を47項目書き出して、出荷を認める',fx:{s:2,b:3,q:2},f:'rest',R:[['v','s','47件、すべて「対応中」といたします！'],['n','w','「対応中」は「対応した」ではないですよね……。']]},
+{t:'握手して合格にする',fx:{s:12,q:-13},f:'pass',R:[['v','s','さすが話が早い！　では「弊社では動いていた」という状態で納めます。'],['_','n','工場が変わると動かなくなる呪文だ。']]}]},
+{id:'gate',d:38,bg:'gate',alt:'card',A:{L:[['v','x','搬入です！　あれ、設備の高さ3050mm、シャッターは3000mm……。'],['n','s','段ボール模型がシャッターに引っかかったので、上の部品は別便にしてもらいました！'],['o','s','あの段ボール、役に立つねえ。'],['_','n','工作の勝利である。']],fx:{s:8,t:5}},
+L:[['v','x','搬入です！　設備の高さは3050mm。'],['o','n','シャッターは3000mmだよ。'],['_','n','全員が、ゆっくりとあなたを見た。']],
+C:[{t:'設備の頭を外して入れる',fx:{s:-9,b:-5,q:-3},R:[['m','x','（頭部を外された3号機が、うらめしそうにこちらを見ている）'],['v','n','組み直したら、ねじが2本余りました。きっと予備です。']]},
+{t:'シャッターのほうを外す',fx:{b:-14,s:-2,t:-4},R:[['o','a','寒いんだけど。'],['_','n','入った。だが、シャッターが戻るまで現場は冬だった。']]},
+{t:'台車を低いものに替えて、全員で押す',fx:{s:-4,t:7},R:[['o','s','はい、ゆっくり！　残り4mm！　3mm！'],['_','n','2mm残して通過した。なぜか拍手が起きた。']]}]},
+{id:'alarm',d:27,bg:'floor',L:[['m','x','ピーッ。異常 E-999。'],['n','n','説明書によると、E-999は……「その他の異常」です。'],['n','w','対処法は「メーカーにお問い合わせください」。'],['v','s','お問い合わせありがとうございます。弊社でも初めて見ました！']],
+C:[{t:'電源を入れ直す',fx:{s:7,q:-7},f:'boot',R:[['m','s','ウィーン。正常です。'],['n','s','直りました！　原因は何だったんですか？'],['_','n','誰も答えなかった。']]},
+{t:'原因がわかるまで2日張りつく',fx:{s:-9,q:13},f:'root',R:[['n','x','配線が扉にはさまってます！　扉を閉めた時だけ止まるんだ！'],['_','n','2日かけて、直すのは5分だった。よくある。']]},
+{t:'3号機に名前をつけて、やさしく話しかける',fx:{t:9,s:-3},f:'love',R:[['o','s','名前は「サンちゃん」でいいね。ほら、いい子だから動きな。'],['m','s','……ウィーン。'],['_','n','動いた。技術者として、これをどう報告すればいいのか。']]}]},
+{id:'cpk',d:19,bg:'room',L:[['h','n','品質保証の氷室です。工程能力指数、Cpkは1.33以上が条件です。'],['h','n','いただいたデータでは0.91でした。'],['h','a','これは「能力がない」と読みます。工程の話です。']],
+C:[{t:'治具を直して、全部測り直す',fx:{s:-10,q:16},f:'jig',R:[['h','n','1.41。合格です。'],['h','s','……よく、やり直しましたね。'],['n','x','氷室さんが笑ったの、入社以来初めて見ました。']]},
+{t:'調子のよかった午前中のデータだけ出す',fx:{s:8,q:-4},f:'cheat',R:[['h','n','2.05。たいへんすばらしい値ですね。'],['h','n','すばらしすぎるので、覚えておきます。']]},
+{t:'「当面は全数検査します」',fx:{b:-11,t:-9,q:9},f:'all',R:[['h','n','承知しました。「当面」の終わりはいつですか。'],['o','a','で、誰が測るの？　……その顔、私らだね？']]}]},
+{id:'takt',d:11,bg:'floor',L:[['n','w','1個62秒です。目標は55秒なので、7秒足りません。'],['k','n','7秒くらい、気合いでどうにかならんか。'],['n','n','1日にすると、気合い約56分ぶんです。']],
+C:[{t:'大槻さんに作業を見てもらう',fx:{s:-3,t:7,q:2},f:'watch',R:[['o','n','箱を置く場所が遠い。あと、この確認ボタン、2回押す意味ある？'],['_','n','箱を近づけ、ボタンを1回にした。54秒。改善費は養生テープ代だけだった。']]},
+{t:'ロボットの速度を限界まで上げる',fx:{s:6,q:-9},f:'fast',R:[['m','x','ブォンブォンブォンブォン'],['n','x','53秒です！　でも3号機、床から浮いてませんか！？']]},
+{t:'「残業で埋めます」と計画に書く',fx:{b:-8,t:-14,s:4},f:'over',R:[['k','s','うむ、計画は成り立ったな。'],['o','a','誰の残業？']]}]},
+{id:'vip',d:5,bg:'floor',L:[['e','s','やあ、専務だよ。近くまで来たから寄ってみた。'],['_','n','3日前から全員で掃除をしていた。'],['e','n','ところで、このライン、なんで人がいるの？　全部自動にできないの？']],
+C:[{t:'費用を概算して、その場で見せる',fx:{b:9,t:2},R:[['e','x','……4億。'],['e','s','やはり、人は宝だね。']]},
+{t:'大槻さんに説明を任せる',fx:{t:10,b:-2},R:[['o','n','この設備、機嫌が悪いと材料を投げるんです。人がいるから気づけます。'],['e','s','なるほど、君が一番の設備だ！'],['o','n','それ、ほめてます？']]},
+{t:'「次の段階で検討します」',fx:{s:-6,b:4},f:'phase2',R:[['e','s','いいね、次の段階！　では来月、報告を聞こう。'],['n','w','今、新しい仕事が生まれました……。']]}]},
+{id:'eve',d:1,bg:'night',L:[['_','n','量産前夜。工場にはあなたと3号機だけが残っている。'],['n','n','……と思ったら、私もいます！　コーヒー買ってきました！'],['n','w','明日、大丈夫ですよね？']],
+C:[{t:'残りの不安を紙に全部書き出して、一つずつつぶす',fx:{s:-5,q:9},f:'check',R:[['n','s','32個ありましたけど、19個はつぶせました！'],['_','n','残りの13個は、少なくとも知っている不安になった。']]},
+{t:'「帰って寝よう」',fx:{t:8},f:'sleep',R:[['n','s','え、いいんですか！　……そういう先輩、いいと思います。'],['_','n','布団の中で、バルブを閉めたかどうかを40分考えた。']]},
+{t:'神棚に手を合わせる',fx:{t:3,q:1},f:'pray',R:[['n','n','あ、神棚の横に貼り紙が。「祈る前に点検」。'],['n','x','字が、黒田課長です。']]}]}];
+const EXTRA=[
+{id:'x1',bg:'office',L:[['n','x','特殊ボルトが1本足りません！　納期は……6週間です！'],['v','s','1本なら送料のほうが高いですよ！']],
+C:[{t:'特急料金を払う',fx:{b:-10,s:4},R:[['_','n','80円のボルトが、2万円の速達で届いた。']]},{t:'社内の機械加工担当に頭を下げて作ってもらう',fx:{t:5,s:-2},R:[['o','s','あそこの職人、甘いもの好きだよ。'],['_','n','ようかん1本で、翌朝には完璧なボルトが3本できていた。']]},{t:'「たぶんなくても動く」',fx:{q:-10,s:4},f:'bolt',R:[['m','w','カタ……カタ……。'],['n','w','小さい音がします。気のせいですよね？']]}]},
+{id:'x2',bg:'room',L:[['k','a','日程が遅れている。よって、遅れの理由を報告する会議を毎日1時間行う。'],['n','n','遅れの理由は、会議では……。']],
+C:[{t:'毎日ちゃんと資料を作って出る',fx:{s:-11,b:5},R:[['k','s','資料がだんだん見やすくなっているな！'],['_','n','ラインは進んでいない。']]},{t:'会議を現場で、立ったままやる',fx:{s:4,t:7},R:[['k','x','うるさくて聞こえん！　もういい、見ればわかる！'],['_','n','会議は7分で終わるようになった。']]},{t:'「会議を減らすための会議」を提案する',fx:{s:-7,t:3},R:[['k','s','すばらしい。毎週やろう。']]}]},
+{id:'x3',bg:'floor',L:[['m','w','ピピッ。ワークガアリマセン。'],['n','w','あります。目の前にあります。センサーに切粉がかかるみたいです。']],
+C:[{t:'とりあえず養生テープでひさしを作る',fx:{s:6,q:-4},f:'tape',R:[['n','s','直りました！　「仮」って書いておきますね！'],['_','n','工場でもっとも長持ちするもの、それが「仮」である。']]},{t:'センサーの位置を変えて、エアで吹く',fx:{s:-5,b:-4,q:10},R:[['m','s','ワークガアリマス。'],['n','s','ちゃんと見えてる！　えらい！']]},{t:'切粉が出ない加工方法を宇野さんに相談する',fx:{s:-6,q:2},R:[['u','s','削らなければ出ませんよ！'],['_','n','設計は、ときどき哲学になる。']]}]},
+{id:'x4',bg:'office',L:[['k','n','悪いが、となりの2号ラインもちょっとだけ見てくれないか。'],['_','n','「ちょっとだけ」の最長記録は、3年である。']],
+C:[{t:'引き受ける',fx:{s:-13,t:8,b:3},R:[['_','n','直したら、3号ラインも頼まれた。直すほど仕事が増える仕組みだった。']]},{t:'小日向に任せてみる',fx:{t:5,s:-3},f:'grow',R:[['n','x','わ、私がですか！？'],['n','s','……直せました！　自分で直せました！']]},{t:'カレンダーを見せて断る',fx:{s:4,b:-4},R:[['k','x','……トイレの時間まで入っているのか。すまなかった。']]}]},
+{id:'x5',bg:'office',L:[['n','w','日程表が3つあります。「最新」「最終」「最終_修正2_本当の最終」。'],['v','n','弊社は「最新」で動いております。'],['o','n','うちは壁に貼ってあるやつだよ。']],
+C:[{t:'全部捨てて、壁の1枚だけを正とする',fx:{s:6,t:7},f:'one',R:[['o','s','最初からそうしな。'],['_','n','デジタル化が一歩後退し、全員の予定が初めてそろった。']]},{t:'「最終_修正3」を作る',fx:{s:-9},R:[['n','n','4つになりました。']]},{t:'管理システムの導入を提案する',fx:{b:-11,s:-4,q:2},R:[['k','s','いいな。では、導入の日程表を作ってくれ。'],['n','w','5つになりますね……。']]}]},
+{id:'x6',bg:'floor',L:[['n','w','電気の200V工事、どなたが手配しましたか？'],['v','s','御社かと！'],['k','n','メーカーだろう。'],['_','n','床から、つながる先のない電線が1本出ている。']],
+C:[{t:'責任の所在をはっきりさせる',fx:{s:-11,t:-4,b:4},R:[['_','n','メールを87通さかのぼった結果、全員が「お願いします」とだけ書いていた。']]},{t:'今すぐ電気工事業者に電話する',fx:{b:-9,s:3},R:[['_','n','「急ぎですか？」「はい」「急ぎ料金です」「はい」。話が早かった。']]},{t:'次からの担当表を作ってから、みんなで謝りに行く',fx:{s:-4,t:6,q:3},R:[['v','w','弊社もご一緒します……。'],['_','n','電気屋さんは笑って来てくれた。担当表は今も壁にある。']]}]},
+{id:'x7',bg:'floor',L:[['m','n','ワークガアリマス。'],['n','w','何も置いていないのに、3号機が「ある」と言い張ります。'],['c','n','（もぞもぞ）'],['n','x','センサーの中に、虫が入り込んでました！']],
+C:[{t:'「バグを発見」と報告書に書く',fx:{t:10,s:-1},f:'bug',R:[['k','a','バグ？　プログラムの修正はいつ終わるんだ。'],['_','n','本物の虫だと伝わるまで、15分かかった。'],['o','s','外に逃がしておいたよ。てんとう虫は縁起がいいんだ。']]},{t:'虫が入ってこられないよう、すき間をふさぐ',fx:{b:-3,q:6},R:[['c','w','（入り口を探して、うろうろしている）'],['n','s','すき間風も止まって、寸法まで安定しました！']]},{t:'笹倉さんに虫対策を発注する',fx:{b:-9,q:2},R:[['v','s','オプションでございます！'],['_','n','見積書の「防虫機能一式」は、網1枚だった。']]}]}];
+// 当日: [フラグ, 点, 一言]
+const DAY0=[['cheat',-3,['h','a','午前中だけのデータ、覚えていますか。午後の分も測りました。……お話があります。']],['pass',-2,['m','x','173個目。3号機がワークを放り投げた。メーカーでは動いていた。']],['boot',-2,['m','x','ピーッ。異常 E-999。……おかえり、E-999。']],['tape',-1,['n','x','「仮」のテープがはがれました！　……3号機、またワークが見えていません！']],['fast',-1,['m','w','ブォン……ブォ……プスン。（限界速度は、限界だった）']],['bolt',-1,['n','x','カタカタ音の正体が、床に落ちてきました！']],['same',-1,['v','w','「前回と同じ」にしましたら、扉が前回と同じ、逆開きです。']],['cheap',-1,['n','w','説明書がオプションだったので、誰も止め方を知りません！']],['push',-1,['o','n','あ、その箱の置き方だと詰まるよ。……聞かれなかったから。']],['over',-1,['o','a','残業の人、集まらなかったよ。金曜だもん。']],['eco',-1,['u','s','おはようございます！　量産初日ですね！　軽微な変更が、あと1件だけ……。']],['rest',-1,['n','w','残件47のうち、46が「対応中」のままです！']],
+['spec',1,['v','s','不具合ですか？　……仕様書の31ページ。はい、弊社の負担で直します。']],['card',1,['o','s','操作盤、ちょうどいい高さだね。段ボールの時と同じ。']],['union',1,['o','s','材料、こっちから入れるんで合ってるよ。流れる流れる。']],['trial',2,['m','s','173個目……通過。200個目も通過。あの徹夜が、いま効いている。']],['root',2,['m','s','扉を閉めても、異常なし。あの2日が、いま効いている。']],['jig',2,['h','s','初日のデータ、午前も午後も合格です。']],['watch',1,['n','s','54秒！　54秒！　ずっと54秒です！']],['love',1,['o','s','サンちゃん、今日は機嫌いいね。'],],['grow',1,['n','s','2号ラインで見たのと同じ症状なので、もう直しておきました！']],['check',1,['n','s','「知っている不安」の7番が来ました！　対策済みです！']],['bug',1,['c','s','（あのてんとう虫が、3号機の上に戻ってきた。縁起はいいが、センサーには近づけない）']],['one',1,['n','s','全員、同じ時間に集まりました！　奇跡です！']]];
+const END={
+legend:['伝説の垂直立ち上げ','初日から目標達成。後にこのラインは、社内研修で「再現できない成功例」として紹介される。'],
+team:['みんなで立てたライン','数字は満点ではない。でも昼休み、大槻班長が缶コーヒーをくれた。生産技術にとって、これは表彰状だ。'],
+ok:['なんとか立った','ときどき止まり、ときどき流れる。ラインとは、立ち上げた日から育てるものらしい。'],
+sit:['ラインは立った、私は座りたい','ラインは動いた。あなたは3号機の横のパレットに腰を下ろし、2時間動かなかった。'],
+stand:['立ち上がらず、立ち尽くす','鳴りやまない警報の中、あなたは真ん中に立っていた。立っていたのは、あなただけだった。'],
+cheat:['数字は立った、あなたは立たされた','2.05という美しい数字の説明を求められ、あなたは会議室の前に立っている。データは、午後も取ろう。'],
+s:['量産日が先に来た','準備が終わる前に、量産開始日が到着した。日程だけは、一度も遅れなかった。'],
+b:['稟議の彼方','予算が尽きた。追加の稟議書は、いま6人目の承認者の机で静かに眠っている。'],
+q:['不良の山、絶景なり','できあがった不良品の山は、事務所の2階から見える高さになった。氷室さんが登頂した。'],
+t:['そして誰も来なくなった','ピカピカのラインに、作業者が一人もいない。専務の望んだ「完全無人化」が、思わぬ形で実現した。']};
+const N={s:'日程',b:'予算',q:'品質',t:'現場'};
+function deck(rnd){const x=[...EXTRA];for(let i=x.length;i>1;){const j=Math.floor(rnd()*i--);[x[i],x[j]]=[x[j],x[i]]}const o=[];MAIN.forEach((m,i)=>{o.push([m.id,m.d]);const k=[2,3,6,8].indexOf(i);if(k>=0)o.push([x[k].id,m.d-4])});return o}
+const born=rnd=>({i:0,q:deck(rnd),st:{s:60,b:50,q:48,t:42},fl:[],over:''});
+function apply(G,fx){for(const k in fx){G.st[k]=Math.max(0,Math.min(100,G.st[k]+fx[k]));if(!G.st[k]&&!G.over)G.over=k}}
+function judge(G){const hit=DAY0.filter(d=>G.fl.includes(d[0])),net=hit.reduce((a,d)=>a+d[1],0),v=Object.values(G.st),mn=Math.min(...v);
+ const n=Math.max(12,Math.min(496,Math.round(350+net*22+(G.st.q-55)*.8+(G.st.s-50)*.6)));
+ const e=G.fl.includes('cheat')?'cheat':net<=-3?'stand':net>=6&&mn>=28?'legend':G.st.t>=82&&net>=2?'team':G.st.s<25||G.st.t<30||mn<15?'sit':'ok';return{hit,net,n:e=='legend'?Math.max(n,480):Math.min(n,479),e}}
+//END
+{
+const $=i=>document.getElementById(i),ALL=Object.fromEntries([...MAIN,...EXTRA].map(x=>[x.id,x]));
+const NAME={k:['黒田課長','#7a3b2e'],v:['笹倉（設備メーカー）','#2f5fa8'],o:['大槻班長','#c04a1d'],h:['氷室（品質保証）','#4b4f7c'],u:['宇野（設計）','#2c7a4b'],n:['小日向（新人）','#b0671a'],m:['3号機','#14777b'],c:['虫','#b3261e'],e:['専務','#7c5a12'],_:['','']};
+let G=null,Q=[],after=null,typing=0,full='',cur='',sound=true,ac=null,seen=[],box='';
+try{seen=JSON.parse(localStorage.lineEnds||'[]')}catch(e){}
+const keep=()=>{try{G?localStorage.lineSave=JSON.stringify(G):localStorage.removeItem('lineSave')}catch(e){}};
+const saved=()=>{try{const g=JSON.parse(localStorage.lineSave||'null');return g&&g.q&&g.q[g.i]&&ALL[g.q[g.i][0]]?g:null}catch(e){return null}};
+function beep(f,d=.06,t='square',v=.03,w=0){if(!sound||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+w;o.type=t;o.frequency.value=f;a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d)}
+// ---- 絵 ----
+const LOOK={k:{c:'#8b98a0',in:'#fff',tie:'#7a3b2e',sk:'#e8b48c',hr:'#4a4a4a',st:'bald',br:9},v:{c:'#2f5fa8',in:'#fff',tie:'#ffd447',sk:'#f3c6a0',hr:'#3a2a20',st:'side'},o:{c:'#f2602b',in:'#ffe9d6',sk:'#e9b088',hr:'#5a3524',st:'cap'},h:{c:'#e9eef0',in:'#4b4f7c',sk:'#f4d3bb',hr:'#23263f',st:'bob',gl:1},u:{c:'#3d9a63',in:'#fff',sk:'#f0c29b',hr:'#7a4a24',st:'mop'},n:{c:'#f2602b',in:'#fff',sk:'#f6cba8',hr:'#2f2420',st:'helm'},e:{c:'#33363d',in:'#fff',tie:'#b98a1c',sk:'#ecc09c',hr:'#dfe3e4',st:'white',br:7}};
+const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,ink='#16323a',ls=(d,w=5,c=ink)=>p(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
+function face(e,y=132){const E={n:[`<circle cx="122" cy="${y}" r="7"/><circle cx="178" cy="${y}" r="7"/>`,'M108 108Q122 102 136 108M164 108Q178 102 192 108','M134 170Q150 176 166 170'],
+ s:[ls(`M112 ${y+3}Q122 ${y-10} 132 ${y+3}M168 ${y+3}Q178 ${y-10} 188 ${y+3}`,6),'M108 104Q122 95 136 103M164 103Q178 95 192 104',0],
+ a:[`<circle cx="122" cy="${y+2}" r="6.5"/><circle cx="178" cy="${y+2}" r="6.5"/>`,'M106 104L138 117M194 104L162 117','M132 177Q150 162 168 177'],
+ w:[`<circle cx="122" cy="${y}" r="5.5"/><circle cx="178" cy="${y}" r="5.5"/>`,'M106 114Q122 100 136 102M194 114Q178 100 164 102','M130 174q7-8 13 0t13 0t13 0'],
+ x:[`<circle cx="122" cy="${y}" r="14" fill="#fff" stroke="${ink}" stroke-width="4"/><circle cx="178" cy="${y}" r="14" fill="#fff" stroke="${ink}" stroke-width="4"/><circle cx="122" cy="${y}" r="4"/><circle cx="178" cy="${y}" r="4"/>`,'M106 100Q122 88 136 98M164 98Q178 88 194 100',1]}[e];
+ return`<g fill="${ink}">${E[0]}</g>`+ls(E[1],6)+(E[2]===0?p('M128 162Q150 168 172 162Q168 190 150 190Q132 190 128 162Z','#8a2f22')+p('M133 165Q150 170 167 165L165 171Q150 175 135 171Z','#fff'):E[2]===1?`<ellipse cx="150" cy="178" rx="13" ry="16" fill="#8a2f22"/>`:ls(E[2],5))+(e=='w'?p('M206 92Q194 112 206 116Q218 112 206 92Z','#6fc3dc'):'')+(e=='a'?ls('M206 78l12-8M208 88h14M200 70l5-13',5,'#f2602b'):'')}
+function person(w,e){const o=LOOK[w],f=o.st,H=o.hr;let back='',top='';
+ if(f=='bob')back=p('M82 120Q78 48 150 46Q222 48 218 120L222 196Q190 210 150 204Q110 210 78 196Z',H);
+ if(f=='cap')back=p('M90 120Q84 170 98 190L118 190L112 110ZM210 120Q216 170 202 190L182 190L188 110Z',H);
+ if(f=='helm')back=p('M92 118Q74 160 84 196Q96 200 108 186L104 118ZM208 118Q226 160 216 196Q204 200 192 186L196 118Z',H);
+ if(f=='bald')top=p('M91 118Q86 88 100 76Q98 100 104 116ZM209 118Q214 88 200 76Q202 100 196 116Z',H)+ls('M124 66Q150 54 180 62M130 58Q152 48 172 54',4,H);
+ if(f=='side')top=p('M90 122Q80 52 150 48Q222 46 211 122Q204 92 190 82Q140 92 112 76Q98 94 90 122Z',H);
+ if(f=='bob')top=p('M88 124Q88 60 150 58Q212 60 212 124Q206 96 196 88L104 88Q94 98 88 124Z',H);
+ if(f=='mop')top=p('M86 126Q64 92 92 76Q90 46 124 54Q144 30 168 50Q204 40 206 74Q236 90 213 126Q208 98 194 90Q180 102 168 88Q152 104 138 88Q122 104 108 92Q94 100 86 126Z',H);
+ if(f=='white')top=p('M88 124Q80 60 122 58Q150 44 184 58Q220 62 212 124Q204 96 196 86Q150 76 104 86Q96 96 88 124Z',H)+p('M124 158Q150 146 176 158Q164 164 150 160Q136 164 124 158Z',H);
+ if(f=='cap')top=p('M84 100Q84 46 150 44Q216 46 216 100Q150 84 84 100Z','#fff')+p('M84 100Q150 82 216 100L232 112Q150 88 76 112Z','#f2602b')+`<circle cx="150" cy="68" r="10" fill="#f2602b"/>`;
+ if(f=='helm')top=p('M80 104Q78 38 150 36Q222 38 220 104Z','#ffd447')+p('M134 38Q150 32 166 38L164 104H136Z','#f0bf1f')+p('M70 102H230Q234 114 222 114H78Q66 114 70 102Z','#f0bf1f')+p('M98 60Q104 48 120 46Q108 58 104 78Z','#fff','opacity=".7"')+p('M128 74h44v16h-44z','#2c7a4b')+p('M147 74h6v16h-6zM142 79h16v6h-16z','#fff');
+ const tie=o.tie?p('M141 238h18l-4 14 10 60h-30l10-60Z',o.tie):'';
+ const neck=p('M126 190h48v40q-24 22-48 0Z',o.sk)+p('M126 200q24 20 48 0v12q-24 18-48 0Z','#000','opacity=".12"');
+ const body=p('M20 330Q22 252 92 234L126 220Q150 246 174 220L208 234Q278 252 280 330Z',o.c)+p('M126 220Q150 246 174 220L160 330H140Z',o.in)+tie+p('M118 222L104 236L138 268L146 246ZM182 222L196 236L162 268L154 246Z',o.c,`stroke="${ink}" stroke-opacity=".25" stroke-width="3"`)+p('M208 234Q278 252 280 330H236Q240 270 208 234Z','#000','opacity=".12"')+(w=='h'?p('M190 284h44v30h-44z','#fff',`stroke="${ink}" stroke-width="3"`)+ls('M198 294h28M198 303h20',3):p('M192 286h40v4h-40z',ink,'opacity=".35"')+(w=='k'||w=='v'||w=='u'?p('M200 270h5v20h-5zM210 270h5v20h-5z','#f2602b'):''));
+ const head=p('M90 116Q88 62 150 60Q212 62 210 116Q210 208 150 212Q90 208 90 116Z',o.sk)+p('M84 122q-14 0-10 20q4 18 18 14ZM216 122q14 0 10 20q-4 18-18 14Z',o.sk)+p('M196 80Q210 96 210 116Q210 208 150 212Q190 190 196 80Z','#000','opacity=".08"')+ls('M150 142q-7 12 3 13',4,'#b9764f')+(w=='o'||w=='n'?`<ellipse cx="108" cy="158" rx="10" ry="6" fill="#f2602b" opacity=".3"/><ellipse cx="192" cy="158" rx="10" ry="6" fill="#f2602b" opacity=".3"/>`:'');
+ const gl=o.gl?`<g fill="#fff" fill-opacity=".35" stroke="${ink}" stroke-width="4.5"><rect x="100" y="118" width="42" height="30" rx="8"/><rect x="158" y="118" width="42" height="30" rx="8"/></g>`+ls('M142 130q8-5 16 0',4.5):'';
+ return back+neck+body+head+face(e)+gl+top}
+function machine(e){const c={n:'#3fb57a',s:'#3fb57a',w:'#ffd447',x:'#e23b2b',a:'#e23b2b'}[e],off='#d8e0dd',ey={n:'<circle cx="120" cy="150" r="9"/><circle cx="180" cy="150" r="9"/>',s:ls('M108 154q12-16 24 0M168 154q12-16 24 0',7,'#7ff0d8'),w:ls('M108 148h24M168 148h24',7,'#7ff0d8'),x:ls('M110 140l20 20M130 140l-20 20M170 140l20 20M190 140l-20 20',7,'#ffb199')}[e]||'';
+ return p('M224 0h18v34h-18z','#8b98a0')+p('M218 -58h30v20h-30z',c=='#e23b2b'?c:off)+p('M218 -38h30v20h-30z',c=='#ffd447'?c:off)+p('M218 -18h30v20h-30z',c=='#3fb57a'?c:off)+
+ `<rect x="26" y="30" width="248" height="300" rx="14" fill="#f5efdf"/>`+p('M250 30h10q14 0 14 14v286h-24z','#d9cfb6')+p('M26 226h248v22H26z','#f2602b')+`<rect x="62" y="96" width="176" height="106" rx="12" fill="${ink}"/><g fill="#7ff0d8">${ey}</g>`+(e=='s'?ls('M134 174q16 14 32 0',6,'#7ff0d8'):e=='x'?ls('M132 180q18-14 36 0',6,'#ffb199'):ls('M136 178h28',6,'#7ff0d8'))+
+ `<text x="150" y="76" text-anchor="middle" font-family="RocknRoll One,sans-serif" font-size="28" fill="${ink}">3号機</text>`+['#3fb57a','#ffd447','#e23b2b'].map((c,i)=>`<circle cx="${70+i*34}" cy="278" r="12" fill="${c}" stroke="${ink}" stroke-width="3"/>`).join('')+p('M180 264h70v30h-70z','#d9cfb6')+[0,1,2,3].map(i=>p(`M186 ${268+i*6}h58v3h-58z`,ink,'opacity=".4"')).join('')+(e=='w'||e=='n'?p('M52 200Q42 222 52 226Q62 222 52 200Z','#5a3d18'):'')}
+const bug=e=>ls('M124 96Q112 52 84 50M176 96Q188 52 216 50',7)+`<circle cx="84" cy="50" r="8" fill="${ink}"/><circle cx="216" cy="50" r="8" fill="${ink}"/>`+ls('M62 214L22 196M58 252L16 256M66 288L30 312M238 214L278 196M242 252L284 256M234 288L270 312',9)+p('M150 118Q256 126 250 240Q240 326 150 328Q60 326 50 240Q44 126 150 118Z','#e23b2b')+p('M196 128Q256 150 250 240Q240 326 150 328Q232 280 196 128Z','#000','opacity=".13"')+ls('M150 150V326',6)+[[98,214,17],[202,214,17],[84,266,13],[216,266,13],[120,292,12],[180,292,12]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${ink}"/>`).join('')+p('M74 150Q78 82 150 80Q222 82 226 150Q206 184 150 184Q94 184 74 150Z',ink)+(e=='s'?ls('M106 136q14-16 28 0M166 136q14-16 28 0',7,'#fff'):`<circle cx="120" cy="130" r="18" fill="#fff"/><circle cx="180" cy="130" r="18" fill="#fff"/><circle cx="${e=='w'?112:123}" cy="132" r="8" fill="${ink}"/><circle cx="${e=='w'?172:177}" cy="132" r="8" fill="${ink}"/>`)+ls(e=='w'?'M138 168q12-10 24 0':'M136 160q14 12 28 0',5,'#fff');
+const draw=(w,e)=>w=='m'?machine(e):w=='c'?bug(e):person(w,e);
+const svg=(i,b='0 0 400 500',a='xMidYMax slice')=>`<svg viewBox="${b}" preserveAspectRatio="${a}" aria-hidden="true">${i}</svg>`,r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function hall(wall,fl,beam){return r(-400,0,1200,500,wall)+rep(9,i=>r(-380+i*130,40,96,90,'#eaf7f8','opacity=".75"')+r(-334+i*130,40,5,90,beam))+r(-400,150,1200,14,beam)+rep(12,i=>ls(`M${-400+i*100} 157L${-350+i*100} 22L${-300+i*100} 157`,5,beam))+r(-400,14,1200,10,beam)+r(-400,360,1200,140,fl)+p('M-400 400H800V410H-400Z','#fff','opacity=".85"')+p('M-400 360H800V372H-400Z','#000','opacity=".12"')}
+const line=rep(4,i=>{const x=-330+i*250;return r(x,215,150,150,'#f5efdf','rx="8"')+r(x+128,215,22,150,'#d9cfb6')+r(x+18,236,80,52,ink,'rx="5"')+r(x,310,150,12,'#f2602b')+r(x+110,180,12,36,'#3fb57a')+r(x+150,318,100,14,'#5b7178')+rep(4,j=>`<circle cx="${x+162+j*25}" cy="340" r="7" fill="#33505a"/>`)+r(x+184,294,32,24,'#c98a3a')});
+const BG={floor:()=>hall('#bfe3ea','#4c9a86','#7fb3bd')+line,
+vendor:()=>hall('#d9e3f4','#8f9bb0','#8fa5c9')+r(-120,200,190,165,'#f5efdf','rx="8"')+r(330,200,190,165,'#cfd9ea','rx="8"')+r(-60,60,520,44,'#2f5fa8')+`<text x="200" y="91" text-anchor="middle" font-family="RocknRoll One,sans-serif" font-size="26" fill="#fff">進捗 90% 達成中</text>`,
+gate:()=>r(-400,0,1200,500,'#aebfc2')+r(-20,120,440,300,'#bfe3ea')+r(-20,330,440,90,'#8d9aa0')+rep(7,i=>r(-20,120+i*12,440,10,i%2?'#d5dedf':'#e8eeee'))+r(-44,100,24,320,'#ffd447')+r(420,100,24,320,'#ffd447')+rep(8,i=>p(`M-44 ${110+i*40}l24 14v14l-24-14ZM420 ${110+i*40}l24 14v14l-24-14Z`,ink))+r(110,54,180,44,'#fff','rx="6"')+`<text x="200" y="85" text-anchor="middle" font-family="RocknRoll One,sans-serif" font-size="24" fill="#f2602b">高さ 3000mm</text>`+r(-400,420,1200,80,'#4c9a86'),
+room:()=>r(-400,0,1200,500,'#f3ead6')+r(-10,46,420,190,'#fff',`stroke="#a9b7ba" stroke-width="8"`)+`<g font-family="RocknRoll One,sans-serif" fill="${ink}"><text x="42" y="86" font-size="22">本日の議題</text><text x="42" y="122" font-size="18">1. 遅れ</text><text x="42" y="150" font-size="18">2. 遅れの対策</text><text x="42" y="178" font-size="18">3. 対策の遅れ</text></g>`+ls('M300 210L326 170L350 182L392 80',6,'#f2602b')+r(-400,380,1200,120,'#b9824f')+r(-400,380,1200,12,'#96663a'),
+office:()=>r(-400,0,1200,500,'#dceaea')+rep(3,i=>r(-150+i*250,40,200,140,'#a9dbe6',`stroke="#fff" stroke-width="10"`)+p(`M${-145+i*250} 175V140q40-34 90-10q50-30 100 8V175Z`,'#6fb08c'))+rep(4,i=>r(-300+i*230,270,150,96,'#33505a','rx="6"')+r(-292+i*230,278,134,74,'#8fd3dc')+r(-235+i*230,366,20,20,'#33505a'))+rep(6,i=>r(-140+i*110,330-i%3*14,60,60+i%3*14,'#fff')+rep(5,j=>r(-140+i*110,340+j*10,60,2,'#b9c8ca')))+r(-400,385,1200,115,'#c9a877')+r(-400,385,1200,10,'#a98655'),
+night:()=>`<g>${hall('#23435a','#2c5f63','#355c74')}${line}</g>`+r(-400,0,1200,500,'#10263a','opacity=".45"')+`<circle cx="60" cy="86" r="26" fill="#ffeeb0"/>`+p('M200 150L20 500H380Z','#ffeeb0','opacity=".22"')};
+// ---- 進行 ----
+function hud(d){$('dn').textContent=d>0?d+'日':'当日';$('mt').innerHTML=Object.keys(N).map(k=>`<div class="${G&&G.st[k]<25?'lo':''}"><span>${N[k]}</span><i><u style="width:${G?G.st[k]:55}%"></u></i></div>`).join('')}
+let bgNow='';const setBg=b=>{if(b!=bgNow){bgNow=b;$('bg').innerHTML=svg(BG[b]())}};
+function show([w,e,t]){const n=NAME[w];$('nm').textContent=n[0];$('nm').style.background=n[1];$('nm').style.visibility=n[0]?'visible':'hidden';
+ const el=$('who');if(w!='_'){if(cur!=w+e){el.innerHTML=svg(draw(w,e),'0 0 300 320','xMidYMax meet');el.className='';void el.offsetWidth;el.className=e=='x'?'x':cur[0]!=w?'in':'';cur=w+e}el.style.filter=''}else el.style.filter='brightness(.78)';
+ if(w=='m'&&e=='x'){beep(880,.12);beep(660,.12,'square',.03,.15);beep(880,.12,'square',.03,.3)}else beep(w=='_'?300:{k:170,v:420,o:260,h:340,u:460,n:560,m:120,c:900,e:150}[w],.05,'triangle',.05);
+ full=t;typing=matchMedia('(prefers-reduced-motion:reduce)').matches?t.length:0;$('tx').textContent=t.slice(0,typing);$('nx').style.visibility='hidden';if(typing)$('nx').style.visibility='visible'}
+setInterval(()=>{if(full&&typing<full.length){typing+=2;$('tx').textContent=full.slice(0,typing);if(typing>=full.length)done()}},33);
+function done(){typing=full.length;$('tx').textContent=full;if(Q.length||!after||!after.choice)$('nx').style.visibility='visible';else choices(after.choice)}
+function run(L,cb){Q=[...L];after=cb;$('ch').replaceChildren();next()}
+function next(){if(!$('cover').hidden||$('ch').children.length)return;if(typing<full.length)return done();$('fx').replaceChildren();if(Q.length){show(Q.shift());if(typing>=full.length&&!Q.length&&after.choice)done()}else if(after&&!after.choice){const f=after;after=null;f()}}
+function chips(fx){$('fx').replaceChildren(...Object.keys(fx).map(k=>{const s=document.createElement('span');s.textContent=N[k]+(fx[k]>0?' ＋':' －')+Math.abs(fx[k]);if(fx[k]<0)s.className='m';return s}))}
+function choices(C){$('ch').replaceChildren(...C.map(c=>{const b=document.createElement('button');b.textContent=c.t;b.onclick=ev=>{ev.stopPropagation();pick(c)};return b}))}
+function pick(c){$('ch').replaceChildren();apply(G,c.fx);if(c.f)G.fl.push(c.f);full='';typing=0;run(c.R,fwd);chips(c.fx);hud(G.q[G.i][1])}
+function fwd(){if(G.over)return finish(G.over);G.i++;if(G.i>=G.q.length)return day0();scene()}
+function scene(){keep();const[id,d]=G.q[G.i],s=ALL[id];hud(d);setBg(s.bg);full='';typing=0;
+ if(s.alt&&G.fl.includes(s.alt)){run(s.A.L,fwd);apply(G,s.A.fx);chips(s.A.fx);hud(d)}else run(s.L,{choice:s.C})}
+function day0(){const j=judge(G);hud(0);setBg('floor');full='';const good=j.hit.filter(x=>x[1]>0).slice(0,4),bad=j.hit.filter(x=>x[1]<0).slice(0,4);
+ run([['_','n','量産初日。始業のチャイムが鳴る。'],['k','n','では、起動。'],['m','n','……ウィーン。'],...bad.map(x=>x[2]),...good.map(x=>x[2]),['n',j.n>=480?'s':j.net<0?'w':'n',`本日の生産数、${j.n}個です！　目標は480個。`]],()=>finish(j.e,j))}
+const last={legend:'次は60日でいけるな？',team:'いいラインだ。……次は60日で頼む。',ok:'よくやった。ところで、次は60日なんだが。',sit:'お、座ってるな。余裕がある証拠だ。次は60日で。',stand:'まあ、伸びしろだな。次は60日で取り返そう。',cheat:'……次は、私も一緒に測ろう。',s:'日程表を作り直そう。最終_修正4だ。',b:'予算はないが、期待はしている。',q:'……見晴らしはいいな。',t:'まずは、あいさつから始めようか。'};
+function finish(e,j){if(!seen.includes(e)){seen.push(e);try{localStorage.lineEnds=JSON.stringify(seen)}catch(_){}}
+ const g=G;G=null;keep();[523,659,784].forEach((f,i)=>beep(e.length>1&&e!='stand'&&e!='cheat'?f:f/2.5,.2,'square',.04,i*.13));
+ const c=$('cb');c.replaceChildren();const add=(t,x)=>{const n=document.createElement(t);n.textContent=x;c.append(n);return n};
+ add('span','立ち上げ報告書').style.fontWeight=800;add('h2',END[e][0]);add('p',END[e][1]+'\n黒田課長「'+last[e]+'」');
+ const u=add('ul','');u.className='rep';const row=(a,b)=>{const l=document.createElement('li'),s=document.createElement('span'),t=document.createElement('b');s.textContent=a;t.textContent=b;l.append(s,t);u.append(l)};
+ if(j)row('初日の生産数',j.n+' / 480個');row('日程・予算・品質・現場',Object.keys(N).map(k=>g.st[k]).join('・'));
+ if(j){row('効いた準備',j.hit.filter(x=>x[1]>0).length+'件');row('返ってきたツケ',j.hit.filter(x=>x[1]<0).length+'件')}
+ cover(e=='t'?['m','n']:e=='q'?['h','n']:e=='b'||e=='s'?['k','a']:e=='cheat'?['h','a']:e=='stand'?['m','x']:e=='team'?['o','s']:['n','s'],[['もう一度、量産90日前から',start],['タイトルへ',title]])}
+function cover(ch,acts){$('art').innerHTML=svg(BG.floor())+svg(ch.length>2?`<g transform="translate(-6 60) scale(.62)">${draw('o','a')}</g><g transform="translate(222 60) scale(.62)">${draw('k','s')}</g><g transform="translate(96 40) scale(.72)">${draw('m','w')}</g><g transform="translate(40 128) scale(.5)">${draw('v','s')}</g><g transform="translate(214 128) scale(.5)">${draw('n','x')}</g>`:`<g transform="translate(75 34) scale(.8)">${draw(ch[0],ch[1])}</g>`,'0 0 400 285','xMidYMax meet');
+ $('ca').replaceChildren(...acts.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}f()};return b}));
+ $('gal').innerHTML=Object.keys(END).map(k=>`<li class="${seen.includes(k)?'y':''}">${seen.includes(k)?END[k][0]:'？？？'}</li>`).join('');$('cover').hidden=false;$('cover').scrollTop=0}
+box=$('cb').innerHTML;
+function title(){$('cb').innerHTML=box;hud(90);const s=saved();cover(['o','k','m'],[...(s?[['続きから（量産まで'+s.q[s.i][1]+'日）',()=>{G=s;go()}]]:[]),['はじめる',start]])}
+function go(){cur='';$('cover').hidden=true;scene()}
+function start(){G=born(Math.random);go()}
+$('stage').onclick=$('dlg').onclick=next;
+$('snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'音あり':'音なし';e.target.setAttribute('aria-pressed',sound)};
+addEventListener('keydown',e=>{if(!$('cover').hidden||e.target.tagName=='BUTTON')return;const b=$('ch').children[+e.key-1];if(b)b.click();else if(e.key==' '||e.key=='Enter'){e.preventDefault();next()}});
+const boot=d=>{setBg('floor');title();if(d&&d.G){G=d.G;go()}};boot();
+}
+</script></body></html>
